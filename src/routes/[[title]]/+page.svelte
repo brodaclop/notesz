@@ -12,6 +12,7 @@
     let note = $state<string | null>(null);
     let notes = $derived(note !== null ? parseNotes(note): []);
     let textarea: HTMLTextAreaElement | undefined = $state<HTMLTextAreaElement>();
+    let currentNoteIdx = $state<number>(-1);
 
     $effect(() => {
         if (browser && title) {
@@ -31,7 +32,23 @@
         if (browser && note !== null && title) {
             window.localStorage.setItem(title, note);
         }
-    });    
+    });
+
+    $effect(() => {
+        if (textarea && notes) {
+            const tmpArea = textarea;
+            const listener = () => {
+                const cursor = tmpArea.selectionStart;
+                const foundIdx = notes.findIndex(n => n.start > cursor);
+                currentNoteIdx = (foundIdx === -1 ? notes.length : foundIdx) - 1;
+            }
+            tmpArea.addEventListener('selectionchange', listener);
+            return () => {
+                tmpArea.removeEventListener('selectionchange', listener);
+                currentNoteIdx = -1;
+            }
+        }
+    })
 
     const focusOnNote = (idx: number) => {
         const note = notes[idx];
@@ -51,7 +68,7 @@
         {#each notes as note, idx (idx)}
             <!-- svelte-ignore a11y_click_events_have_key_events -->
             <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-            <article onclick={() => focusOnNote(idx)}>
+            <article onclick={() => focusOnNote(idx)} class:active={currentNoteIdx === idx}>
                 {#if note.title}
                     <h2>{note.title}</h2>
                 {/if}
@@ -93,17 +110,22 @@
 
     div.articles {
         column-width: 20em;
+        column-gap: 1em;
         padding-left: 1em;
         padding-right: 1em;
         width: 50dvw;
     }
 
+    article.active {
+        border-color: var(--active-border-color);
+    }
+
     article {
-        border-width: 0.25em;
+        border-width: 0.3em;
         border-style: groove;
         border-color: var(--border-color);
         display: inline-block;
-        box-shadow: 0.25em 0.25em 0.2em var(--shadow-color);
+        box-shadow: 0 0 0.5em var(--shadow-color);
         border-radius: 0.5em;
         padding: 0.5em;
         width: 20em;

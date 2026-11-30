@@ -110,7 +110,7 @@
 
 	li.selected {
 		background-color: var(--alternate-background-color);
-		font-weight: 800;
+		border-color: var(--active-border-color);
 	}
 
 	h1 {
@@ -141,6 +141,7 @@
 			--heading-color: aliceblue;
 			--shadow-color: azure;
 			--border-color: papayawhip;
+			--active-border-color: darkgoldenrod;
 			--link-color: burlywood;
 		}
 
@@ -158,6 +159,7 @@
 			--heading-color: #221811;
 			--shadow-color: steelblue;
 			--border-color: darkgrey;
+			--active-border-color: darkslategrey;
 		}
 
 		div#header {
