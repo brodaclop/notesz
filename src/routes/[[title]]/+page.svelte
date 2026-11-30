@@ -140,7 +140,7 @@
 
     section h3 {
         display: inline;
-        font-size: normal;
+        font-size: medium;
         font-weight: bold;
         margin: 0;
     }
