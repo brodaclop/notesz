@@ -59,6 +59,8 @@
 <style>
     button.add {
         border-radius: 1em;
+        padding-top: 0.4em;
+        padding-bottom: 0.4em;
     }
 
     div.button-container {

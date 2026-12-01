@@ -1,3 +1,2 @@
-- link style
 - delete notesz
-- handle notesz list overflow
+

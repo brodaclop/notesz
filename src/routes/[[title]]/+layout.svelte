@@ -37,11 +37,18 @@
 				void createItem('default');
 			} else if (title === undefined) {
 				void goto(resolve('/' + storedItems[0]));
+			} else {
+				const selected = storedItems.indexOf(title as string);
+				if (selected != -1) {
+					itemTags[selected].scrollIntoView({ behavior: 'smooth', inline: 'start' })
+				}
+
 			}
 		}
 	});
 
 	let items = $derived<string[]>(enumerateItems());
+	let itemTags = $state<HTMLElement[]>([]);
 
 
 
@@ -58,8 +65,8 @@
 <div id="header">
 <h1>notesz</h1>
 <ul>
-	{#each items as item(item)}
-		<li class:selected={item === title}>
+	{#each items as item, idx(item)}
+		<li bind:this={itemTags[idx]} class:selected={item === title}>
 		{#if item === title}
 			{item}
 			{:else}
@@ -67,10 +74,8 @@
 			{/if}
 		</li>
 	{/each}
-	<li>
-		<PlusButton existingItems={items} onNewItem={createItem}/>
-	</li>
 </ul>
+		<PlusButton existingItems={items} onNewItem={createItem}/>
 </div>
 {@render children()}
 
@@ -83,6 +88,7 @@
 		box-sizing: border-box;
 		justify-content: space-between;
 		align-items: center;
+		margin-bottom: 0.5em;
 	}
 
 	ul {
@@ -90,8 +96,13 @@
 		flex-direction: row;
 		flex-wrap: nowrap;
 		list-style: none;
-		padding-right: 0.5em;
 		margin: 0;
+		padding-right: 0.5em;
+		padding-left: 0.5em;
+		padding-bottom: 0.25em;
+		overflow-x: auto;
+		max-width: 50dvw;
+		scrollbar-width: thin;
 	}
 
 	li {
